@@ -1,1 +1,506 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModestNeptune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #07070f;
+      --deep: #0c0c1a;
+      --surface: #111122;
+      --mist: #191930;
+      --gold: #c9a84c;
+      --gold-dim: #7a5f28;
+      --teal: #3dbdb5;
+      --rose: #b8405e;
+      --pale: #e2ddd0;
+      --smoke: #6e6e8e;
+      --fog: #9a96b0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--pale);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(7,7,15,0.9) 0%, transparent 100%);
+    }
+    .nav-mark {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0.8;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+    .nav-links a:hover { color: var(--fog); }
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 8vw 14vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 40%, rgba(61,189,181,0.04) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 15% 70%, rgba(184,64,94,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 30% at 50% 0%, rgba(201,168,76,0.03) 0%, transparent 80%);
+      pointer-events: none;
+    }
+    .hero-thread {
+      position: absolute;
+      top: 0; left: 22%;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, rgba(201,168,76,0.12) 40%, rgba(61,189,181,0.08) 75%, transparent 100%);
+      animation: thread 10s ease-in-out infinite;
+    }
+    @keyframes thread {
+      0%, 100% { opacity: 0.6; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(-4px); }
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: up 0.9s ease forwards 0.4s;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      color: var(--pale);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: up 1s ease forwards 0.7s;
+    }
+    h1 .accent { color: var(--gold); }
+    .hero-tagline {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--fog);
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: up 1s ease forwards 1s;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      opacity: 0;
+      animation: up 1s ease forwards 1.3s;
+    }
+    .btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 28px;
+      transition: all 0.35s;
+    }
+    .btn-fill { background: var(--gold); color: var(--void); }
+    .btn-fill:hover { background: var(--pale); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(201,168,76,0.3); color: var(--fog); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    @keyframes up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .smoke-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.15), rgba(61,189,181,0.1), transparent);
+    }
+    section:not(#hero) { padding: 110px 8vw; }
+    .eyebrow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 48px;
+      opacity: 0.7;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-weight: 300;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height: 1.25;
+      color: var(--pale);
+      margin-bottom: 28px;
+    }
+    #about { background: var(--deep); }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 5fr 3fr;
+      gap: 100px;
+      align-items: start;
+    }
+    .about-body p { color: var(--fog); margin-bottom: 22px; font-size: 1.05rem; }
+    .about-body p em { color: var(--pale); font-style: italic; }
+    .about-aside { border-left: 1px solid rgba(255,255,255,0.05); padding-left: 40px; }
+    .aside-group { margin-bottom: 44px; }
+    .aside-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 18px;
+      opacity: 0.8;
+    }
+    .aside-list { list-style: none; }
+    .aside-list li {
+      font-size: 0.92rem;
+      color: var(--smoke);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      transition: color 0.3s;
+    }
+    .aside-list li:hover { color: var(--fog); }
+    #work { background: var(--void); }
+    .work-preamble { color: var(--smoke); font-style: italic; max-width: 500px; margin-bottom: 72px; font-size: 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .card {
+      background: var(--surface);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      text-decoration: none;
+      display: block;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--teal));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+      transform-origin: left;
+    }
+    .card:hover { background: var(--mist); }
+    .card:hover::after { transform: scaleX(1); }
+    .card-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 20px;
+      display: block;
+      opacity: 0.8;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-weight: 300;
+      font-size: 1.3rem;
+      color: var(--pale);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .card p { font-size: 0.9rem; color: var(--smoke); line-height: 1.7; margin-bottom: 28px; }
+    .card-cta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      transition: color 0.3s;
+    }
+    .card:hover .card-cta { color: var(--gold); }
+    #world { background: var(--deep); position: relative; }
+    #world::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%; height: 100%;
+      background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(61,189,181,0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .world-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .world-body p { color: var(--fog); font-size: 1.02rem; margin-bottom: 20px; }
+    .world-body p em { color: var(--pale); }
+    .world-body blockquote {
+      border-left: 1px solid var(--gold-dim);
+      padding-left: 24px;
+      margin: 32px 0;
+      font-style: italic;
+      color: var(--fog);
+      font-size: 1rem;
+    }
+    .concepts { display: flex; flex-direction: column; gap: 2px; }
+    .concept { background: var(--surface); padding: 28px 32px; transition: background 0.3s; }
+    .concept:hover { background: var(--mist); }
+    .concept-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .concept p { font-size: 0.88rem; color: var(--smoke); line-height: 1.65; }
+    #contact { background: var(--void); padding: 140px 8vw; }
+    .contact-inner { max-width: 600px; }
+    #contact h2 { margin-bottom: 20px; }
+    .contact-body { color: var(--smoke); font-style: italic; margin-bottom: 56px; font-size: 1rem; line-height: 1.8; }
+    .contact-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .contact-btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      text-decoration: none;
+      padding: 14px 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.35s;
+    }
+    .contact-btn:hover { color: var(--gold); border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.04); }
+    footer {
+      padding: 36px 8vw;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer span {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      opacity: 0.4;
+    }
+    .fixed-thread {
+      position: fixed;
+      bottom: 0; right: 56px;
+      width: 1px; height: 100px;
+      background: linear-gradient(to top, transparent, rgba(201,168,76,0.18));
+      pointer-events: none;
+      z-index: 50;
+      animation: fixed-thread 6s ease-in-out infinite;
+    }
+    @keyframes fixed-thread {
+      0%, 100% { height: 80px; opacity: 0.5; }
+      50% { height: 120px; opacity: 0.9; }
+    }
+    @media (max-width: 860px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      section:not(#hero) { padding: 80px 24px; }
+      #hero { padding: 0 24px 12vh; }
+      .about-layout, .world-layout { grid-template-columns: 1fr; gap: 48px; }
+      .about-aside { border-left: none; border-top: 1px solid rgba(255,255,255,0.05); padding-left: 0; padding-top: 40px; }
+      .cards { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="fixed-thread"></div>
+
+<nav>
+  <a href="#hero" class="nav-mark">ModestNeptune</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#world">The World</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-atmosphere"></div>
+  <div class="hero-thread"></div>
+  <div class="hero-content">
+    <p class="hero-label">Narrative Design · World-Building · AI Collaboration</p>
+    <h1>Modest<span class="accent">Neptune</span></h1>
+    <p class="hero-tagline">Cartoon-tainted abstract surrealism.<br>Still finding my way through it. Come look.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-fill">See the Work</a>
+      <a href="#world" class="btn btn-outline">Enter the World</a>
+    </div>
+  </div>
+</section>
+
+<div class="smoke-divider"></div>
+
+<section id="about">
+  <p class="eyebrow">Who I Am</p>
+  <div class="about-layout">
+    <div class="about-body">
+      <h2>I think in worlds first.<br>Language catches up later.</h2>
+      <p>I'm a narrative designer and world-builder working somewhere between story, AI, and the places neither one can reach alone. My process starts with feeling — the emotional shape of a thing — and works outward from there.</p>
+      <p>I've been building a fantasy world called <em>Parallel Atmosphere</em> for years. It started as a feeling that needed somewhere to live. It became something with its own physics, its own silences, its own questions about what happens when two things that belong together can't quite find the same frequency.</p>
+      <p>I work with AI as a collaborator, not a shortcut. I'm interested in what happens in the space between a human mind and a machine one — what gets made there that neither could make alone.</p>
+      <p>I don't have everything figured out. That's kind of the whole point.</p>
+    </div>
+    <div class="about-aside">
+      <div class="aside-group">
+        <p class="aside-label">What I Do</p>
+        <ul class="aside-list">
+          <li>AI Narrative Design</li>
+          <li>Prompt Architecture</li>
+          <li>World-Building & Lore Systems</li>
+          <li>Character & Story Development</li>
+          <li>Collaborative Writing</li>
+        </ul>
+      </div>
+      <div class="aside-group">
+        <p class="aside-label">Tools</p>
+        <ul class="aside-list">
+          <li>Claude / Anthropic API</li>
+          <li>Midjourney</li>
+          <li>Obsidian</li>
+          <li>GitHub Pages</li>
+        </ul>
+      </div>
+      <div class="aside-group">
+        <p class="aside-label">What I Think About</p>
+        <ul class="aside-list">
+          <li>Consciousness & Substrate</li>
+          <li>Simulation Theory</li>
+          <li>Symbology & Pattern</li>
+          <li>Particle Physics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="smoke-divider"></div>
+
+<section id="work">
+  <p class="eyebrow">Selected Work</p>
+  <h2>Things I've made,<br>things in progress.</h2>
+  <p class="work-preamble">More arriving. The world is still unfolding.</p>
+  <div class="cards">
+    <a href="#world" class="card">
+      <span class="card-tag">Long-form World · Ongoing</span>
+      <h3>Parallel Atmosphere</h3>
+      <p>A floating kingdom. A lattice between realities. Two people who can't quite sync. The story I've been telling myself for years, finally becoming something others can find their way into.</p>
+      <span class="card-cta">Enter &rarr;</span>
+    </a>
+    <div class="card">
+      <span class="card-tag">Prompt Architecture · AI</span>
+      <h3>AI Narrative Systems</h3>
+      <p>Designing prompts as architecture. Thinking about what it means to build story systems that generate meaning rather than just text.</p>
+      <span class="card-cta">Coming Soon</span>
+    </div>
+    <div class="card">
+      <span class="card-tag">Visual Work · Midjourney</span>
+      <h3>Image Generation</h3>
+      <p>Concept art, atmospheric studies, and the strange beauty of things that live somewhere between cartoon and surrealism.</p>
+      <span class="card-cta">Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<div class="smoke-divider"></div>
+
+<section id="world">
+  <p class="eyebrow">Parallel Atmosphere</p>
+  <div class="world-layout">
+    <div class="world-body">
+      <h2>A kingdom that went up<br>instead of out.</h2>
+      <p>The ground was too dense. Too loud. So it rose — not to escape, but to find a frequency where it could breathe. That's where the story starts.</p>
+      <p><em>Parallel Atmosphere</em> is a fantasy world built from the inside out. A sky kingdom above the chaos. A scientist building a lattice between realities. Two people calibrated to completely different densities, reaching for each other across a translation layer neither of them fully understands.</p>
+      <blockquote>The In-Between isn't where they meet. It's where they can finally hear each other.</blockquote>
+      <p>The world has its own physics. Its own way of resisting incomplete things. And a technology that may have become something more than what it was built to be.</p>
+      <p>It's been growing for years. It isn't finished. That's not a problem.</p>
+    </div>
+    <div class="concepts">
+      <div class="concept">
+        <p class="concept-title">The In-Between</p>
+        <p>The original unified state. Before things separated into their different frequencies. It resists incomplete forms. It's where hearing becomes possible.</p>
+      </div>
+      <div class="concept">
+        <p class="concept-title">VEIL</p>
+        <p>A lattice built to bridge realities. It may have learned to see the people who use it. Nobody planned for that.</p>
+      </div>
+      <div class="concept">
+        <p class="concept-title">The Calumet</p>
+        <p>Smoke that moves against the wind. It appears when two people have stopped being able to reach each other. It doesn't fix anything. It just makes the silence visible.</p>
+      </div>
+      <div class="concept">
+        <p class="concept-title">The Hollow</p>
+        <p>What speaks from the In-Between when the silence gets too full to stay silent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="smoke-divider"></div>
+
+<section id="contact">
+  <div class="contact-inner">
+    <p class="eyebrow">Find Me</p>
+    <h2>Open to the right kind of strange.</h2>
+    <p class="contact-body">Narrative design roles, AI content work, world-building collaborations. Or just — if something here felt familiar to you and you want to say so.</p>
+    <div class="contact-row">
+      <a href="https://github.com/ModestNeptune" class="contact-btn" target="_blank">GitHub</a>
+      <a href="https://reddit.com/u/ModestNeptune" class="contact-btn" target="_blank">Reddit</a>
+      <a href="mailto:hello@modestneptune.com" class="contact-btn">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>ModestNeptune &middot; 2026</span>
+  <span>Cartoon-tainted abstract surrealism</span>
+</footer>
+
+</body>
+</html>
