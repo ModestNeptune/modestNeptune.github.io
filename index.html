@@ -126,7 +126,6 @@
       overflow: hidden;
     }
 
-    /* tiled star background — old web energy */
     .hero-tile {
       position: absolute;
       inset: 0;
@@ -158,7 +157,6 @@
       pointer-events: none;
     }
 
-    /* glitchy vertical line */
     .hero-thread {
       position: absolute;
       top: 0; left: 20%;
@@ -202,7 +200,6 @@
 
     h1 .accent { color: var(--gold); }
 
-    /* glitch effect on name */
     h1:hover .accent {
       animation: glitch 0.3s ease;
     }
@@ -450,29 +447,40 @@
       font-size: 0.98rem;
     }
 
-    .concepts { display: flex; flex-direction: column; gap: 3px; }
+    /* GLOSSARY — reads as reference, not navigation */
+    .glossary-label {
+      font-family: 'VT323', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      opacity: 0.6;
+      margin-bottom: 20px;
+    }
+
+    .concepts { display: flex; flex-direction: column; gap: 0; }
 
     .concept {
-      background: var(--surface);
-      padding: 24px 28px;
-      transition: background 0.3s;
-      border-left: 2px solid transparent;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(74,74,122,0.2);
     }
 
-    .concept:hover {
-      background: var(--mist);
-      border-left-color: var(--gold-dim);
-    }
+    .concept:first-child { border-top: 1px solid rgba(74,74,122,0.2); }
 
     .concept-title {
       font-family: 'VT323', monospace;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--gold);
-      margin-bottom: 8px;
-      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      letter-spacing: 0.12em;
     }
 
-    .concept p { font-size: 0.87rem; color: var(--smoke); line-height: 1.65; }
+    .concept p {
+      font-size: 0.87rem;
+      color: var(--smoke);
+      line-height: 1.65;
+      margin: 0;
+    }
 
     /* CONTACT */
     #contact { background: var(--void); padding: 130px 8vw; }
@@ -664,22 +672,25 @@
       <p>The world has its own physics. Its own way of resisting incomplete things. And a technology that may have become something more than what it was built to be.</p>
       <p>It's been growing for years. It isn't finished. That's not a problem.</p>
     </div>
-    <div class="concepts">
-      <div class="concept">
-        <p class="concept-title">THE IN-BETWEEN</p>
-        <p>The original unified state. Before things separated into their different frequencies. It resists incomplete forms. It's where hearing becomes possible.</p>
-      </div>
-      <div class="concept">
-        <p class="concept-title">VEIL</p>
-        <p>A lattice built to bridge realities. It may have learned to see the people who use it. Nobody planned for that.</p>
-      </div>
-      <div class="concept">
-        <p class="concept-title">THE CALUMET</p>
-        <p>Smoke that moves against the wind. It appears when two people have stopped being able to reach each other. It doesn't fix anything. It just makes the silence visible.</p>
-      </div>
-      <div class="concept">
-        <p class="concept-title">THE HOLLOW</p>
-        <p>What speaks from the In-Between when the silence gets too full to stay silent.</p>
+    <div class="concepts-column">
+      <p class="glossary-label">Glossary</p>
+      <div class="concepts">
+        <div class="concept">
+          <p class="concept-title">THE IN-BETWEEN</p>
+          <p>The original unified state. Before things separated into their different frequencies. It resists incomplete forms. It's where hearing becomes possible.</p>
+        </div>
+        <div class="concept">
+          <p class="concept-title">VEIL</p>
+          <p>A lattice built to bridge realities. It may have learned to see the people who use it. Nobody planned for that.</p>
+        </div>
+        <div class="concept">
+          <p class="concept-title">THE CALUMET</p>
+          <p>Smoke that moves against the wind. It appears when two people have stopped being able to reach each other. It doesn't fix anything. It just makes the silence visible.</p>
+        </div>
+        <div class="concept">
+          <p class="concept-title">THE HOLLOW</p>
+          <p>What speaks from the In-Between when the silence gets too full to stay silent.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -690,7 +701,7 @@
 <section id="contact">
   <div class="contact-inner">
     <p class="eyebrow">Find Me</p>
-    <h2>Open to the right kind of strange.</h2>
+    <h2>Let's build something strange together.</h2>
     <p class="contact-body">Narrative design roles, AI content work, world-building collaborations. Or just — if something here felt familiar to you and you want to say so.</p>
     <div class="contact-row">
       <a href="https://github.com/ModestNeptune" class="contact-btn" target="_blank">GitHub</a>
